@@ -1,7 +1,9 @@
 ---
-title: "Portfolio item number 1"
-excerpt: "Short description of portfolio item number 1<br/><img src='/images/500x300.png'>"
+title: "Linea Caelestis"
+excerpt: "A chess engine written in Python, [Github](https://github.com/kyavuzkurt/Linea-Caelestis)"
 collection: portfolio
 ---
 
-This is an item in your portfolio. It can be have images or nice text. If you name the file .md, it will be parsed as markdown. If you name the file .html, it will be parsed as HTML. 
+Simple chess engine written in Python.You can play against it [here](https://lichess.org/@/LineaCaelestis), but it's mostly offline nowadays. 
+
+It uses a simple alpha-beta pruning algorithm to search the game tree. Evaluation methods are simple which makes it not a good engine, but it was a good learning experience for me, I plan to improve it in the future using AI algorithms to evaluate the board.
