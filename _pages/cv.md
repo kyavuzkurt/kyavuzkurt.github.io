@@ -35,6 +35,10 @@ Experience
 * 07/2023 - 09/2023: METU ROMER - Undergraduate Researcher
   * Used ROS and Gazebo to simulate and control a UR3e robot arm.
   * Worked on data logging from the robot arm in real-time using ROS.
+
+* 05/2022 - 05/2024: ITU BIOBEE - Software Developer
+  * Contested in Teknofest 2023
+  * Software Lead and Member of Management Board in 2023-2024
   
 Skills
 ======
