@@ -16,13 +16,16 @@ Education
 
 Experience
 ======
+* 05/2025 - Present: LTC Inovasyon - Software Developer Intern
+  * Working on Humanoid and Quadruped Robot Projects with IsaacLab and ROS2.
+
 * 10/2024 - Present: IEEE ITU Student Branch Robotics and Automation Society - Technical Lead
-  * Created a team consisting of 10+ new students to work an a robotics project.
-  * Given Lectures about Git and Python for begginers.
+  * Created a team consisting of 10+ students to work on a chess playing robot project.
+  * Given Lectures about Git, Linux and Python for begginers.
 
 * 10/2024 - Present: ITU Robotics Lab - Undergraduate Researcher
   * Assisted on data collection in a research project using ROS and multiple sensors.
-  * Used ROS2 and Nvidia Isaac Sim to simulate and control several humanoid robots.
+  * Deployed and tested Nvidia IsaacLab sim2real applications for Reinforcement Learning projects.
 
 * 07/2024 - 09/2024: METU ROMER - Undergraduate Researcher
   * Contributed on Nautilus, Underwater Robot Project. 
