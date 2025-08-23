@@ -7,7 +7,8 @@ redirect_from:
   - /about.html
 ---
 
-Hi, I am Kadir Yavuz Kurt. I am a Control and Automation Engineering student at Istanbul Technical University. My main interests are humanoid robots and legged robots and control of the legged robots using Reinforcement Learning. I am also interested in computer vision and AI. 
+I am Kadir Yavuz Kurt, a Control and Automation Engineering student at Istanbul Technical University. My research interests focus on humanoid robots, legged locomotion systems, and the application of reinforcement learning for robotic control.
 
-I am currently working on research projects in the field of robotics in ITU Robotics Lab. Also I am the Technical Lead of the IEEE ITU Student Branch Robotics and Automation Society.
+Currently, I am conducting research on legged robotics at the ITU Robotics Laboratory, where I contribute to various research projects in the field. Additionally, I serve as the Vice President of Technical Affairs for the IEEE ITU Student Branch, where I coordinate technical initiatives and foster academic collaboration.
+
 
