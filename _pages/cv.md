@@ -9,7 +9,7 @@ redirect_from:
 
 {% include base_path %}
 
-**[Download CV as PDF]({{ base_path }}/files/CV_Kadir_Yavuz_Kurt.pdf)**
+**[Download CV as PDF]({{ base_path }}/files/CV-Kadir_Yavuz_Kurt.pdf)**
 
 ---
 
