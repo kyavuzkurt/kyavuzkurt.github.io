@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>"How to download RAM? (For Real!)" &mdash; Kadir Yavuz Kurt</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="site-title" href="../index.html">Kadir Yavuz Kurt</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../portfolio.html">Portfolio</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <aside class="sidebar">
+    <img class="profile-photo" src="../images/profile.png" alt="Kadir Yavuz Kurt">
+    <div class="profile-name">Kadir Yavuz Kurt</div>
+    <div class="profile-bio">Undergraduate Student/Researcher in Istanbul Technical University</div>
+    <div class="profile-meta">
+      <span>Istanbul, Turkey</span>
+      <span>Istanbul Technical University</span>
+    </div>
+    <div class="profile-links">
+      <a href="mailto:k.yavuzkurt1@gmail.com">k.yavuzkurt1@gmail.com</a>
+      <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/kyavuzkurt1" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://orcid.org/0009-0006-1119-1297" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <h1>"How to download RAM? (For Real!)"</h1>
+    <div class="post-meta">December 29, 2025</div>
+
+<p><strong>DISCLAIMER: This is a joke. Please do not try this at your computer.</strong></p>
+<h2>Introduction and Motivation</h2>
+<p>The RAM prices are increasing very rapidly for the past few months. I was thinking about how to get more RAM for my computer without spending a lot of money. Then I thought, why not download RAM from the internet? After all, everything is digital nowadays, right? So, after talking with some friends (ChatGPT and Gemini), I found a way to download RAM. Here's how you can do it too!</p>
+<p>What you need:</p>
+<ul>
+<li>A computer with internet access</li>
+<li>A Linux distribution (I'm using Debian in a virtual machine for this experiment)</li>
+<li>An internet cloud storage account (like Google Drive, Dropbox, etc.)</li>
+<li>Patience.</li>
+</ul>
+<p>What you get:</p>
+<ul>
+<li>More RAM (Theoretically)</li>
+<li>A fun experience (Definitely)</li>
+</ul>
+<p>Here's the initial setup of my computer before downloading RAM, scraping by with only 4GB of RAM:</p>
+<p><img alt="Before Downloading RAM" src="../images/init.png" /></p>
+<h2>Steps to Download RAM</h2>
+<p>We ask the question to ourselves, what is RAM really? RAM is a type of computer memory that is used to store data temporarily while the computer is running. So we need to find a way to store data temporarily on cloud storage. Here's how we can do it:</p>
+<p><strong>Step 1: Sacrifice a Cloud Storage Drive</strong></p>
+<p>First, you need to sacrifice a cloud storage drive. Create a new cloud storage account and dedicate it to be used as RAM. Make sure that this storage is empty. For this example I will use a Google Drive account.</p>
+<p><strong>Step 2: Mount the Cloud Storage as a Filesystem</strong></p>
+<p>There is a tool called <code>rclone</code> that allows you to mount cloud storage as a filesystem. You can install it using the following command:</p>
+<pre><code class="language-bash">sudo apt-get install rclone
+</code></pre>
+<p><img alt="Configuring rclone" src="../images/rclone1.png" /></p>
+<p>After installing <code>rclone</code>, you need to configure it:</p>
+<pre><code class="language-bash">rclone config
+</code></pre>
+<p><img alt="Configuring rclone" src="../images/rclone2.png" /></p>
+<p>Follow the prompts to set up a new remote connection. Once configured you should see something like this:</p>
+<p><img alt="Rclone Remote Configured" src="../images/rclone3.png" /></p>
+<p><strong>Step 3: Create a Mount Point</strong></p>
+<p>The hard part is over. Now we need to create a mount point:</p>
+<pre><code class="language-bash">mkdir ~/cloud_ram
+</code></pre>
+<p>Mount the cloud storage:</p>
+<pre><code class="language-bash">rclone mount more_ram: ~/cloud_ram --vfs-cache-mode writes &amp;
+</code></pre>
+<p>Create a swap file on the mounted cloud storage:</p>
+<pre><code class="language-bash">dd if=/dev/zero of=~/cloud_ram/swapfile bs=1M count=4096
+</code></pre>
+<p>Swap it on:</p>
+<pre><code class="language-bash">sudo mkswap ~/cloud_ram/swapfile
+sudo swapon ~/cloud_ram/swapfile
+</code></pre>
+<p><strong>Plot Twist: Reality Strikes Back</strong></p>
+<p>I wish I could say this was the triumphant end of our RAM-downloading journey. Spoiler alert: it's not. As I was writing this very blog post, following along with my own brilliant instructions, I hit a wall. A kernel-shaped wall, to be precise.</p>
+<p>The Linux kernel refused to cooperate with network-based swap files. I wasn't successful despite trying various workarounds — the unreliable network latency and speed made this dream impossible. The last state of the system is below.</p>
+<p><img alt="Final Setup" src="../images/swapfail.png" /></p>
+<p>Alas, our journey here with downloading RAM has come to an end. I couldn't achieve the desired outcome but I had fun trying. As for why you shouldn't try this at home:</p>
+<ul>
+<li>Swap is not RAM. Using swap space is significantly slower than actual RAM, especially when located on a network drive. This can lead to performance issues and system instability.</li>
+</ul>
+<p><strong>Step 4: Contemplate Life Choices</strong></p>
+<p>After realizing that downloading RAM is not feasible, take a moment to contemplate your life choices. Maybe the real treasure was the friends we made along the way.</p>
+<h2>Conclusion</h2>
+<p>Don't try to download RAM.</p>
+  </main>
+</div>
+
+<footer>
+  &copy; 2025 Kadir Yavuz Kurt &mdash;
+  <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+</body>
+</html>
