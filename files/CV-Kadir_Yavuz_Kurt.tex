@@ -1,0 +1,236 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Developer CV
+% LaTeX Class
+% Version 2.0 (12/10/23)
+%
+% This class originates from:
+% http://www.LaTeXTemplates.com
+%
+% Authors:
+% Omar Roldan
+% Based on a template by  Jan Vorisek (jan@vorisek.me)
+% Based on a template by Jan Küster (info@jankuester.com)
+% Modified for LaTeX Templates by Vel (vel@LaTeXTemplates.com)
+%
+% License:
+% The MIT License (see included LICENSE file)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[9pt]{developercv} % Default font size, values from 8-12pt are recommended
+\usepackage{multicol}
+\setlength{\columnsep}{0mm}
+%----------------------------------------------------------------------------------------
+\usepackage{lipsum}  
+
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE AND CONTACT INFORMATION
+%----------------------------------------------------------------------------------------
+
+\begin{minipage}[t]{0.50\textwidth}
+	\vspace{-\baselineskip} % Required for vertically aligning minipages
+
+	{ \fontsize{16}{20} \textcolor{black}{\textbf{\MakeUppercase{Kadir Yavuz Kurt}}}} % First name
+
+	\vspace{6pt}
+
+	{\large Control and Automation Engineering Student $\sim$ ITU} % Career or current job title
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.22\textwidth} % first row of icons
+	\vspace{-\baselineskip} % Required for vertically aligning minipages
+
+	% The first parameter is the FontAwesome icon name, the second is the box size and the third is the text
+	\icon{Code}{5}{\href{https://kyavuzkurt.github.io}{kyavuzkurt.github.io}}\\
+    % \icon{Phone}{5}{REDACTED}\\
+    \icon{MapMarker}{5}{Istanbul, Turkey}\\
+
+\end{minipage}
+\begin{minipage}[t]{0.25\textwidth} % second row of icons
+	\vspace{-\baselineskip} % Required for vertically aligning minipages
+	
+	\icon{Envelope}{5}{k.yavuzkurt1@gmail.com}\\	
+    \icon{Github}{5}{\href{https://github.com/}{/kyavuzkurt}}\\
+    \icon{LinkedinSquare}{5}{\href{https://www.linkedin.com}{in/kyavuzkurt1/}}\\    
+    
+\end{minipage}
+
+
+%----------------------------------------------------------------------------------------
+%	INTRODUCTION, SKILLS AND TECHNOLOGIES
+%----------------------------------------------------------------------------------------
+
+\begin{minipage}[t]{1\textwidth}
+    \cvsect{Summary}
+	\vspace{-6pt}
+ 
+    %Dummy text
+    {Undergraduate researcher in Control and Automation Engineering focused on legged locomotion and reinforcement learning for robotic control. Interested in sim-to-real transfer, motion generation for humanoid and quadruped robots, and the application of deep RL to real-world robotic systems.}
+
+\end{minipage}
+
+\begin{minipage}[t]{1\textwidth}
+    \cvsect{Technical Skills}
+    \vspace{-6pt}
+    
+    \begin{minipage}[t]{0.22\textwidth}
+        \textbf{Robotics \& Simulation:}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.75\textwidth}
+       ROS/ROS2, Gazebo, RQT, MoveIt, Navigation Stack, NVIDIA Isaac Sim, Isaac Lab, Isaac Gym
+    \end{minipage}
+    \vspace{4mm}
+
+    \begin{minipage}[t]{0.22\textwidth}
+        \textbf{Programming:}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.75\textwidth}
+      Python, C++, C
+    \end{minipage}
+    \vspace{4mm}
+
+    \begin{minipage}[t]{0.22\textwidth}
+        \textbf{Libraries \& Frameworks:}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.75\textwidth}
+      PyTorch, TensorFlow, OpenCV, OpenGL
+    \end{minipage}
+    \vspace{4mm}
+
+    \begin{minipage}[t]{0.22\textwidth}
+        \textbf{Tools \& Platforms:}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.75\textwidth}
+      Git, Linux, Docker, MATLAB
+    \end{minipage}
+    \vspace{4mm}
+    
+\end{minipage}
+
+%----------------------------------------------------------------------------------------
+%	Publications
+%----------------------------------------------------------------------------------------
+\vspace{-10pt}
+\cvsect{Publications}
+\begin{entrylist}
+    \entry
+        {[1]}
+        {A Comparative Study of Text-Driven Diffusion Models for Generative Human-Like Motion}
+        {}
+        {A. I. Ozcetin, B. Tantay, K. Y. Kurt, and H. Temeltas. \textit{IEEE Conf. on Artificial Intelligence (CAI)}, 2026. \textit{(Accepted)}}
+\end{entrylist}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\vspace{-10 pt}
+\cvsect{Education}
+\begin{entrylist}
+\entry
+		{2024 - \\ 2027 (Expected)}
+		{Istanbul Technical University - B.S. in Control and Automation Engineering}
+        {}
+		{\textit{Extracurricular:} IEEE ITU Student Branch --- VP of Technical Affairs (06/2025--Present), Technical Lead RAS (10/2024--06/2025)}
+
+
+    \entry
+		{2019 - \\ 2024}
+		{Istanbul Technical University - B.S. in Mechanical Engineering}
+        {}
+		{Switched Majors to Control and Automation Engineering in 2024}
+
+
+\end{entrylist}
+
+%----------------------------------------------------------------------------------------
+%	EXPERIENCE
+%----------------------------------------------------------------------------------------
+\vspace{-15 pt}
+\cvsect{Professional Experience}
+\begin{entrylist}
+    \entry
+        {12/2025 - \\ Present}
+        {LA2 Dynamics Mühendislik A.Ş.}
+        {Robotics Software Developer}
+        {\vspace{-10pt}
+        \begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=-1pt]
+            \item {Train PPO-based locomotion and recovery policies for Sarbot using NVIDIA Isaac Lab; tune reward functions and network architectures for robust control in simulation and real-world deployment}
+        \end{itemize}
+        }
+    \entry
+        {05/2025 - \\ 12/2025}
+        {LTC İnovasyon A.Ş.}
+        {Robotics Software Developer}
+        {\vspace{-10pt}
+        \begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=-1pt]
+            \item {Trained PPO locomotion policies for Unitree Go2 and G1 robots in NVIDIA Isaac Lab; implemented custom inverse kinematics controllers in ROS2 for manipulation tasks}
+        \end{itemize}
+        }
+    \entry
+        {10/2024 - \\ Present}
+        {ITU Robotics Laboratory}
+        {Undergraduate Researcher}
+        {\vspace{-10pt}
+        \begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=-1pt]
+            \item {Conduct research on legged locomotion and humanoid robot motion generation using diffusion models}
+            \item {Deploy and evaluate NVIDIA Isaac Lab sim-to-real applications for reinforcement learning experiments}
+        \end{itemize}
+        }
+    \entry
+        {Summers \\ 2023, 2024}
+        {METU ROMER}
+        {Undergraduate Research Intern}
+        {Simulated and controlled robotic arms using ROS/Gazebo; contributed to the Nautilus autonomous underwater robot project.}
+    \entry
+        {05/2022 - \\ 05/2024}
+        {ITU BIOBEE}
+        {Software Team Leader}
+        {\vspace{-10pt}
+        \begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=-1pt]
+            \item {Led a team developing ROS-based motor control software for a lower-limb exoskeleton system; competed in Teknofest 2023 under the \textit{İnsanlık Yararına Teknolojiler} category}
+        \end{itemize}
+        }
+
+\end{entrylist}
+
+%----------------------------------------------------------------------------------------
+%	Projects
+%----------------------------------------------------------------------------------------
+\vspace{-10pt}
+\cvsect{Projects}
+\begin{entrylist}
+    \entry
+        {ROS2 / C++}
+        {Warthog UGV ROS2 Migration}
+        {\href{https://github.com/kyavuzkurt/warthog}{github.com/kyavuzkurt/warthog}}
+        {Ported the Clearpath Warthog UGV simulation and driver stack from ROS1 to ROS2; updated launch files, converted deprecated APIs, and validated navigation in Gazebo.}
+    \entry
+        {Python}
+        {Linea Caelestis --- Chess Engine}
+        {\href{https://github.com/kyavuzkurt/Linea-Caelestis}{github.com/kyavuzkurt/Linea-Caelestis}}
+        {Implemented a chess engine in Python featuring move generation, position evaluation, and a search algorithm with alpha-beta pruning.}
+\end{entrylist}
+
+%----------------------------------------------------------------------------------------
+%	LANGUAGES
+%----------------------------------------------------------------------------------------
+\vspace{-10 pt}
+	\cvsect{Languages}
+    \vspace{-6pt}
+    
+    \hspace{26mm} \textbf{English} - Advanced, \textbf{Turkish} - Native, \textbf{Japanese} - Conversational
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
