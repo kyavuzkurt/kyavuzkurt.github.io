@@ -518,6 +518,63 @@ nav a.active {
   display: inline-block;
 }
 
+/* ── Download RAM ── */
+
+.ram-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: var(--s6);
+}
+
+.ram-button {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 8px;
+  padding: var(--s4) var(--s5);
+  margin-top: var(--s5);
+}
+
+.ram-button:hover,
+.ram-button:focus-visible {
+  color: var(--bg);
+  text-decoration: none;
+  background: var(--accent);
+}
+
+.ram-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ram-tip {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  max-width: 22rem;
+  margin-top: var(--s3);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.ram-button:hover + .ram-tip,
+.ram-button:focus-visible + .ram-tip {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .ram-tip {
+    opacity: 1;
+  }
+}
+
+.ram-back {
+  font-size: var(--fs-small);
+  margin-top: var(--s5);
+}
+
 /* ── QR generator ── */
 
 .qr-page {

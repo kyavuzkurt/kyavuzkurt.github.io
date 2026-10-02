@@ -101,4 +101,4 @@ After realizing that downloading RAM is not feasible, take a moment to contempla
 
 ## Conclusion
 
-Don't try to download RAM.
+Don't try to [download RAM](../ram/).
