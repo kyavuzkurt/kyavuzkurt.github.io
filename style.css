@@ -500,6 +500,24 @@ nav a.active {
   margin-bottom: var(--s5);
 }
 
+/* ── 404 ── */
+
+.fallen-robot {
+  color: var(--muted);
+  margin: var(--s4) 0;
+}
+
+.fallen-robot svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.content .episode-log {
+  display: inline-block;
+}
+
 /* ── QR generator ── */
 
 .qr-page {
