@@ -675,7 +675,25 @@ footer::after {
   opacity: 0.6;
   -webkit-mask: var(--robot) no-repeat center / contain;
   mask: var(--robot) no-repeat center / contain;
+  -webkit-mask-position: center 0;
+  mask-position: center 0;
+  /* Peeking back up: slower, after a short pause. */
+  transition: -webkit-mask-position 0.35s ease-out 0.3s, mask-position 0.35s ease-out 0.3s;
   pointer-events: none;
+}
+
+/* Ducks behind the footer line when the cursor gets close (greeting.js); only the antenna tip stays up. */
+footer.robot-duck::after {
+  -webkit-mask-position: center 25px;
+  mask-position: center 25px;
+  transition-duration: 0.12s;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer::after {
+    transition: none;
+  }
 }
 
 /* Hidden while the robot is falling back here from the header (greeting.js). */

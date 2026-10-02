@@ -114,3 +114,52 @@ console.log(String.raw`
     };
   }
 })();
+
+// The footer robot ducks behind the footer line when the cursor gets close (see footer.robot-duck).
+(() => {
+  const footer = document.querySelector("footer");
+  if (!footer) return;
+
+  const NEAR_PX = 80;
+  let x = null;
+  let y = null;
+  let pending = false;
+
+  function update() {
+    pending = false;
+    if (x === null) return;
+    const peek = getComputedStyle(footer, "::after");
+    if (peek.content === "none") return;
+    const rect = footer.getBoundingClientRect();
+    const right = rect.right - parseFloat(peek.right);
+    const left = right - parseFloat(peek.width);
+    const bottom = rect.top;
+    const top = bottom - parseFloat(peek.height);
+    const dx = Math.max(left - x, 0, x - right);
+    const dy = Math.max(top - y, 0, y - bottom);
+    footer.classList.toggle("robot-duck", Math.hypot(dx, dy) < NEAR_PX);
+  }
+
+  function schedule() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    x = event.clientX;
+    y = event.clientY;
+    schedule();
+  }, { passive: true });
+  // The robot moves under a still cursor while scrolling.
+  addEventListener("scroll", schedule, { passive: true });
+  // Cursor left the window: peek back up.
+  document.addEventListener("mouseout", (event) => {
+    if (!event.relatedTarget) {
+      x = y = null;
+      footer.classList.remove("robot-duck");
+    }
+  });
+})();
