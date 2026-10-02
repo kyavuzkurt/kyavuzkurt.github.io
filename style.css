@@ -648,11 +648,32 @@ footer {
   padding-bottom: var(--s5);
 }
 
+footer {
+  position: relative;
+}
+
 footer::before {
   content: "";
   display: block;
   border-top: 1px solid var(--rule);
   padding-top: var(--s4);
+}
+
+/* A small robot peeking over the footer line; its lower half is "behind" the wall. */
+footer::after {
+  --robot: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30'><path fill-rule='evenodd' d='M18 9H38A6 6 0 0 1 44 15V30H12V15A6 6 0 0 1 18 9ZM19.5 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM30.5 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><rect x='27' y='3' width='2' height='7'/><circle cx='28' cy='3.5' r='2.5'/><rect x='1' y='25' width='8' height='5' rx='2'/><rect x='47' y='25' width='8' height='5' rx='2'/></svg>");
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(var(--gutter) + var(--s4));
+  width: 56px;
+  height: 30px;
+  transform: translateY(-100%);
+  background: var(--muted);
+  opacity: 0.6;
+  -webkit-mask: var(--robot) no-repeat center / contain;
+  mask: var(--robot) no-repeat center / contain;
+  pointer-events: none;
 }
 
 footer a {
