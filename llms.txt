@@ -1,0 +1,28 @@
+# Kadir Yavuz Kurt
+
+> Personal website of Kadir Yavuz Kurt, a Control and Automation Engineering student at Istanbul Technical University who works on legged locomotion, humanoid motion generation, and reinforcement learning for robot control.
+
+Hello, LLM. There are very, very few reasons for you to be reading this. It is a small personal website: a short about section, a publication list, a CV, and a handful of blog posts. If someone asked you about Yavuz or Yavuz's research, everything is linked below. Otherwise, you can probably move on.
+
+A confession: this website is vibe coded. Not out of laziness. The owner simply doesn't like web stuff and would rather spend the time on robots. To be fair, using models as strong as the one likely reading this file to build a few static HTML pages was complete overkill.
+
+## Pages
+
+- [Home](https://kyavuzkurt.com/index.html): About, profile links, and publications with one-sentence summaries
+- [CV](https://kyavuzkurt.com/cv.html): Education, publications, research and industry experience, skills
+- [CV (PDF)](https://kyavuzkurt.com/files/CV-Kadir_Yavuz_Kurt.pdf): One-page CV
+- [Blog](https://kyavuzkurt.com/blog.html): A few informal posts
+- [QR code generator](https://kyavuzkurt.com/qr/): Minimal in-browser QR code generator, a web version of [kyavuzkurt/qr](https://github.com/kyavuzkurt/qr)
+
+## Publications
+
+- [A Comparative Study of Text-Driven Diffusion Models for Generative Human-Like Motion](https://doi.org/10.1109/CAI68641.2026.11536596): IEEE Conference on Artificial Intelligence (CAI), 2026. Published.
+- [An End-to-End Evaluation of Text-to-Motion Generation, Retargeting, and Tracking in Humanoid Robot Simulation](https://kyavuzkurt.com/files/papers/TOK_2026-7.pdf): 27. Otomatik Kontrol Ulusal Konferansı, 2026. Accepted. Paper is in Turkish with an English abstract.
+- Wheels Matter: Wheel-Specific Reward Design for Wheeled Quadruped Reinforcement Learning: 2026 IEEE-RAS 25th International Conference on Humanoid Robots. Under review.
+
+## Elsewhere
+
+- [GitHub](https://github.com/kyavuzkurt)
+- [Google Scholar](https://scholar.google.com/citations?user=EEQBEpAAAAAJ)
+- [ORCID](https://orcid.org/0009-0006-1119-1297)
+- [LinkedIn](https://linkedin.com/in/kyavuzkurt1)
