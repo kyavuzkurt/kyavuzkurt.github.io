@@ -8,3 +8,109 @@ console.log(String.raw`
   Hi! You found the quadruped. No trackers here, just robots.
   github.com/kyavuzkurt
 `);
+
+// Easter egg: click the name in the header four times in a row and the footer robot
+// falls from the header down to its spot on the footer line.
+(() => {
+  const title = document.querySelector(".site-title");
+  const footer = document.querySelector("footer");
+  if (!title || !footer) return;
+
+  const CLICK_WINDOW_MS = 400;
+  const GRAVITY_PX_PER_S2 = 3000;
+
+  const onHome = location.pathname === "/" || location.pathname === title.pathname;
+  let clicks = 0;
+  let timer;
+  let falling = false;
+
+  title.addEventListener("click", (event) => {
+    // Leave new-tab / modified clicks alone.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    clearTimeout(timer);
+    clicks += 1;
+    if (clicks >= 4) {
+      clicks = 0;
+      drop();
+      return;
+    }
+    timer = setTimeout(() => {
+      clicks = 0;
+      if (!onHome) location.href = title.href;
+    }, CLICK_WINDOW_MS);
+  });
+
+  function drop() {
+    if (falling || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Reuse the footer robot's drawing and placement from the stylesheet.
+    const peek = getComputedStyle(footer, "::after");
+    const mask = peek.maskImage && peek.maskImage !== "none" ? peek.maskImage : peek.webkitMaskImage;
+    if (!mask || mask === "none") return;
+    falling = true;
+
+    const width = parseFloat(peek.width);
+    const height = parseFloat(peek.height);
+    const footerRect = footer.getBoundingClientRect();
+    const titleRect = title.getBoundingClientRect();
+    const startX = titleRect.left + titleRect.width / 2 - width / 2 + scrollX;
+    const startY = titleRect.top + scrollY;
+    const endX = footerRect.right - parseFloat(peek.right) - width + scrollX;
+    const endY = footerRect.top - height + scrollY;
+
+    // Outer element moves sideways at constant speed; inner one falls and spins.
+    const outer = document.createElement("div");
+    outer.setAttribute("aria-hidden", "true");
+    Object.assign(outer.style, {
+      position: "absolute",
+      left: "0",
+      top: "0",
+      pointerEvents: "none",
+      zIndex: "10",
+    });
+    const robot = document.createElement("div");
+    Object.assign(robot.style, {
+      width: width + "px",
+      height: height + "px",
+      background: "var(--muted)",
+      opacity: peek.opacity,
+      maskImage: mask,
+      webkitMaskImage: mask,
+      maskRepeat: "no-repeat",
+      webkitMaskRepeat: "no-repeat",
+      maskSize: "contain",
+      webkitMaskSize: "contain",
+    });
+    outer.append(robot);
+    document.body.append(outer);
+    footer.classList.add("robot-away");
+
+    const duration = Math.max(450, Math.sqrt((2 * (endY - startY)) / GRAVITY_PX_PER_S2) * 1000);
+    outer.animate(
+      [{ transform: `translateX(${startX}px)` }, { transform: `translateX(${endX}px)` }],
+      { duration, easing: "linear", fill: "forwards" },
+    );
+    robot.animate(
+      [
+        { transform: `translateY(${startY}px) rotate(0turn)` },
+        { transform: `translateY(${endY}px) rotate(1turn)` },
+      ],
+      // Ease-in quad: speeds up like a falling object.
+      { duration, easing: "cubic-bezier(0.55, 0.085, 0.68, 0.53)", fill: "forwards" },
+    ).onfinish = () => {
+      robot.animate(
+        [
+          { transform: `translateY(${endY}px)` },
+          { transform: `translateY(${endY - 10}px)` },
+          { transform: `translateY(${endY}px)` },
+        ],
+        { duration: 260, easing: "ease-out", fill: "forwards" },
+      ).onfinish = () => {
+        footer.classList.remove("robot-away");
+        outer.remove();
+        falling = false;
+      };
+    };
+  }
+})();

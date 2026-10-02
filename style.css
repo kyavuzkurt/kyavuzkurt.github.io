@@ -678,6 +678,11 @@ footer::after {
   pointer-events: none;
 }
 
+/* Hidden while the robot is falling back here from the header (greeting.js). */
+footer.robot-away::after {
+  visibility: hidden;
+}
+
 footer a {
   color: var(--muted);
 }
