@@ -681,3 +681,72 @@ footer a:hover {
     gap: var(--s2);
   }
 }
+
+/* ── Print ── */
+
+@media print {
+  @page {
+    margin: 12mm 18mm;
+  }
+
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #444;
+    --accent: #000;
+    --accent-line: transparent;
+  }
+
+  html {
+    font-size: 10.5pt;
+  }
+
+  header,
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  header {
+    padding-bottom: var(--s3);
+  }
+
+  .site-title {
+    font-size: 1.6rem;
+  }
+
+  nav,
+  footer,
+  .content .profile-photo,
+  .profile-name,
+  .pub-thumb,
+  .cv-download {
+    display: none;
+  }
+
+  .profile {
+    margin-bottom: var(--s4);
+  }
+
+  .content h2 {
+    margin-top: var(--s4);
+  }
+
+  .pub-entry {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: var(--s3);
+  }
+
+  .pub-entry,
+  .cv-entry,
+  .content pre,
+  .content img {
+    break-inside: avoid;
+  }
+
+  .content h2,
+  .content h3 {
+    break-after: avoid;
+  }
+}
