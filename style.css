@@ -72,6 +72,9 @@
   --gutter: 1.25rem;
   --thumb-w: 168px;
   --photo: 96px;
+
+  /* footer robot drawing, also used on /sisyphus/ */
+  --robot: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30'><path fill-rule='evenodd' d='M18 9H38A6 6 0 0 1 44 15V30H12V15A6 6 0 0 1 18 9ZM19.5 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM30.5 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><rect x='27' y='3' width='2' height='7'/><circle cx='28' cy='3.5' r='2.5'/><rect x='1' y='25' width='8' height='5' rx='2'/><rect x='47' y='25' width='8' height='5' rx='2'/></svg>");
 }
 
 /* ── Base ── */
@@ -663,7 +666,6 @@ footer::before {
 
 /* A small robot peeking over the footer line; its lower half is "behind" the wall. */
 footer::after {
-  --robot: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30'><path fill-rule='evenodd' d='M18 9H38A6 6 0 0 1 44 15V30H12V15A6 6 0 0 1 18 9ZM19.5 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM30.5 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z'/><rect x='27' y='3' width='2' height='7'/><circle cx='28' cy='3.5' r='2.5'/><rect x='1' y='25' width='8' height='5' rx='2'/><rect x='47' y='25' width='8' height='5' rx='2'/></svg>");
   content: "";
   position: absolute;
   top: 0;
@@ -705,6 +707,17 @@ footer a {
   color: var(--muted);
 }
 
+/* Invisible link over the footer robot, added by greeting.js only after it has fallen once. */
+.robot-door {
+  position: absolute;
+  display: block;
+}
+
+.robot-door:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 footer a:hover {
   color: var(--accent);
 }
@@ -725,6 +738,147 @@ footer a:hover {
   .pub-entry {
     grid-template-columns: 1fr;
     gap: var(--s2);
+  }
+}
+
+/* ── Sisyphus (/sisyphus/) ── */
+
+/*
+  One 14s loop = two mirrored 7s halves (walk right, then walk left).
+  Per half: walk 0-40%, trip 40-45%, fall 45-55%, bounce 55-60%,
+  lie still 60-74%, get up 74-88%, wobble 88-97%, rest 97-100%.
+  Global keyframes: first half = p/2, second half = 50% + p/2.
+  Walker: translateX. tip-r / tip-l: rotation about the front foot for
+  each direction. Robot: step bob.
+*/
+
+.sis-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter);
+}
+
+.sis {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sis-stage {
+  --sis-w: 84px;
+  --sis-h: 45px;
+  position: relative;
+  width: 240px;
+  height: 96px;
+}
+
+.sis-ground {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  bottom: -1px;
+  border-top: 1px solid var(--rule);
+}
+
+.sis-walker {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translateX(78px);
+  animation: sis-walk 14s infinite;
+}
+
+.sis-tip-r {
+  transform-origin: 100% 100%;
+  animation: sis-tip-r 14s infinite;
+}
+
+.sis-tip-l {
+  transform-origin: 0% 100%;
+  animation: sis-tip-l 14s infinite;
+}
+
+.sis-robot {
+  width: var(--sis-w);
+  height: var(--sis-h);
+  background: var(--muted);
+  opacity: 0.75;
+  -webkit-mask: var(--robot) no-repeat center / contain;
+  mask: var(--robot) no-repeat center / contain;
+  animation: sis-bob 14s ease-in-out infinite;
+}
+
+.sis-line {
+  color: var(--muted);
+  text-align: center;
+  margin-top: var(--s5);
+}
+
+.sis-home {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  padding: var(--s4) 0;
+}
+
+.sis-home:hover {
+  color: var(--accent);
+}
+
+@keyframes sis-walk {
+  0% { transform: translateX(24px); animation-timing-function: linear; }
+  20% { transform: translateX(126px); animation-timing-function: ease-out; }
+  22.5%, 50% { transform: translateX(132px); animation-timing-function: linear; }
+  70% { transform: translateX(30px); animation-timing-function: ease-out; }
+  72.5%, 100% { transform: translateX(24px); }
+}
+
+@keyframes sis-tip-r {
+  0%, 20% { transform: rotate(0deg); animation-timing-function: ease-out; }
+  21.5% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
+  22.5% { transform: rotate(5deg); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.45); }
+  27.5% { transform: rotate(90deg); animation-timing-function: ease-out; }
+  28.75% { transform: rotate(86deg); animation-timing-function: ease-in; }
+  30%, 37% { transform: rotate(90deg); animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+  44% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  45.75% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
+  48.5%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes sis-tip-l {
+  0%, 70% { transform: rotate(0deg); animation-timing-function: ease-out; }
+  71.5% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
+  72.5% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.45); }
+  77.5% { transform: rotate(-90deg); animation-timing-function: ease-out; }
+  78.75% { transform: rotate(-86deg); animation-timing-function: ease-in; }
+  80%, 87% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+  94% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  95.75% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
+  98.5%, 100% { transform: rotate(0deg); }
+}
+
+/* Small step bob while walking (two 20% walk windows). */
+@keyframes sis-bob {
+  0%, 2.5%, 5%, 7.5%, 10%, 12.5%, 15%, 17.5%, 20%, 50%, 52.5%, 55%, 57.5%,
+  60%, 62.5%, 65%, 67.5%, 70%, 100% {
+    transform: translateY(0);
+  }
+  1.25%, 3.75%, 6.25%, 8.75%, 11.25%, 13.75%, 16.25%, 18.75%, 51.25%,
+  53.75%, 56.25%, 58.75%, 61.25%, 63.75%, 66.25%, 68.75% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sis-walker,
+  .sis-tip-r,
+  .sis-tip-l,
+  .sis-robot {
+    animation: none;
   }
 }
 

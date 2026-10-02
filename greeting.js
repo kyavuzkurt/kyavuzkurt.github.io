@@ -41,8 +41,32 @@ console.log(String.raw`
     }, CLICK_WINDOW_MS);
   });
 
+  // Once the robot has fallen and landed, it leads somewhere. Until then there is no link,
+  // so no pointer cursor and nothing to find by accident.
+  function openDoor() {
+    if (footer.querySelector(".robot-door")) return;
+    const peek = getComputedStyle(footer, "::after");
+    const door = document.createElement("a");
+    door.className = "robot-door";
+    door.href = "/sisyphus/";
+    door.setAttribute("aria-label", "Continue");
+    Object.assign(door.style, {
+      top: `-${peek.height}`,
+      right: peek.right,
+      width: peek.width,
+      height: peek.height,
+    });
+    footer.append(door);
+    footer.classList.add("robot-ready");
+  }
+
   function drop() {
-    if (falling || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (falling) return;
+    // No fall animation under reduced motion, but the robot still counts as having fallen.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      openDoor();
+      return;
+    }
 
     // Reuse the footer robot's drawing and placement from the stylesheet.
     const peek = getComputedStyle(footer, "::after");
@@ -110,6 +134,7 @@ console.log(String.raw`
         footer.classList.remove("robot-away");
         outer.remove();
         falling = false;
+        openDoor();
       };
     };
   }
@@ -137,7 +162,9 @@ console.log(String.raw`
     const top = bottom - parseFloat(peek.height);
     const dx = Math.max(left - x, 0, x - right);
     const dy = Math.max(top - y, 0, y - bottom);
-    footer.classList.toggle("robot-duck", Math.hypot(dx, dy) < NEAR_PX);
+    // Once it leads somewhere (robot-ready), it stops hiding from the cursor.
+    const near = Math.hypot(dx, dy) < NEAR_PX && !footer.classList.contains("robot-ready");
+    footer.classList.toggle("robot-duck", near);
   }
 
   function schedule() {
