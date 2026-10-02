@@ -75,6 +75,7 @@ def render_post(title, date_str, body_html, slug):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{escaped_title} &mdash; Kadir Yavuz Kurt</title>
   <link rel="stylesheet" href="../style.css">
+  <script src="../greeting.js" defer></script>
 </head>
 <body>
 
@@ -135,6 +136,7 @@ def rebuild_blog_index(posts):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog &mdash; Kadir Yavuz Kurt</title>
   <link rel="stylesheet" href="style.css">
+  <script src="greeting.js" defer></script>
 </head>
 <body>
 
