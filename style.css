@@ -500,6 +500,71 @@ nav a.active {
   margin-bottom: var(--s5);
 }
 
+/* ── QR generator ── */
+
+.qr-page {
+  padding-top: var(--s6);
+}
+
+.qr-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.qr-form textarea,
+.qr-form input {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--code-bg);
+  border: none;
+  border-radius: 4px;
+  padding: var(--s2) var(--s3);
+  resize: vertical;
+}
+
+.qr-form textarea:focus,
+.qr-form input:focus,
+.qr-form button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.qr-output {
+  margin-top: var(--s4);
+}
+
+.qr-output canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.qr-error {
+  font-size: var(--fs-small);
+  margin-top: var(--s3);
+}
+
+.qr-form button {
+  font: inherit;
+  color: var(--bg);
+  background: var(--text);
+  border: none;
+  border-radius: 4px;
+  padding: var(--s2) var(--s4);
+  margin-top: var(--s3);
+  cursor: pointer;
+}
+
+.qr-form button:disabled {
+  background: var(--muted);
+  cursor: default;
+  opacity: 0.5;
+}
+
 /* ── Footer ── */
 
 footer {

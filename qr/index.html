@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<main class="page qr-page">
+  <form class="qr-form" id="qr-form">
+    <textarea id="qr-data" rows="3" spellcheck="false" autocomplete="off" aria-label="Text or URL" placeholder="Text or URL"></textarea>
+
+    <figure class="qr-output" id="qr-output" hidden>
+      <canvas id="qr-canvas" role="img" aria-label="Generated QR code"></canvas>
+    </figure>
+    <p class="qr-error" id="qr-error" role="alert" hidden></p>
+
+    <button type="submit" id="qr-download" disabled>Download PNG</button>
+  </form>
+</main>
+
+<script type="module">
+  import qrcode from "./qrcode.mjs";
+
+  // The library's default keeps only the low byte of each character; encode as UTF-8 instead.
+  qrcode.stringToBytes = (s) => Array.from(new TextEncoder().encode(s));
+
+  // Same settings as main.py: auto version, error correction L, 8px boxes, 4-box border.
+  const BOX_SIZE = 8;
+  const BORDER = 4;
+
+  const form = document.getElementById("qr-form");
+  const dataInput = document.getElementById("qr-data");
+  const output = document.getElementById("qr-output");
+  const canvas = document.getElementById("qr-canvas");
+  const error = document.getElementById("qr-error");
+  const button = document.getElementById("qr-download");
+
+  function render() {
+    const data = dataInput.value;
+    error.hidden = true;
+    if (!data) {
+      output.hidden = true;
+      button.disabled = true;
+      return;
+    }
+
+    let qr;
+    try {
+      qr = qrcode(0, "L");
+      qr.addData(data);
+      qr.make();
+    } catch {
+      output.hidden = true;
+      button.disabled = true;
+      error.textContent = "Too much text for a single QR code.";
+      error.hidden = false;
+      return;
+    }
+
+    const count = qr.getModuleCount();
+    const size = (count + 2 * BORDER) * BOX_SIZE;
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#000";
+    for (let row = 0; row < count; row++) {
+      for (let col = 0; col < count; col++) {
+        if (qr.isDark(row, col)) {
+          ctx.fillRect((col + BORDER) * BOX_SIZE, (row + BORDER) * BOX_SIZE, BOX_SIZE, BOX_SIZE);
+        }
+      }
+    }
+    output.hidden = false;
+    button.disabled = false;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    canvas.toBlob((blob) => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "qrcode.png";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }, "image/png");
+  });
+
+  dataInput.addEventListener("input", render);
+  render();
+</script>
+
+</body>
+</html>
