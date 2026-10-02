@@ -9,17 +9,18 @@ console.log(String.raw`
   github.com/kyavuzkurt
 `);
 
-// Easter egg: click the name in the header four times in a row and the footer robot
-// falls from the header down to its spot on the footer line.
+// Easter egg (home page only): click the name in the header four times in a row and the
+// footer robot falls from the header down to its spot on the footer line. On other pages
+// the name stays a plain link.
 (() => {
   const title = document.querySelector(".site-title");
   const footer = document.querySelector("footer");
   if (!title || !footer) return;
+  if (location.pathname !== "/" && location.pathname !== title.pathname) return;
 
   const CLICK_WINDOW_MS = 400;
   const GRAVITY_PX_PER_S2 = 3000;
 
-  const onHome = location.pathname === "/" || location.pathname === title.pathname;
   let clicks = 0;
   let timer;
   let falling = false;
@@ -37,7 +38,6 @@ console.log(String.raw`
     }
     timer = setTimeout(() => {
       clicks = 0;
-      if (!onHome) location.href = title.href;
     }, CLICK_WINDOW_MS);
   });
 
