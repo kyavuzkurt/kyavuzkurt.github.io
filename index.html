@@ -12,34 +12,34 @@
   <div class="header-inner">
     <a class="site-title" href="index.html">Kadir Yavuz Kurt</a>
     <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="blog.html">Blog</a>
-      <a href="publications.html">Publications</a>
       <a href="cv.html">CV</a>
     </nav>
   </div>
 </header>
 
 <div class="page">
-  <aside class="sidebar">
-    <img class="profile-photo" src="images/profile.png" alt="Kadir Yavuz Kurt">
-    <div class="profile-name">Kadir Yavuz Kurt</div>
-    <div class="profile-bio">Undergraduate Student/Researcher in Istanbul Technical University</div>
-    <div class="profile-meta">
-      <span>Istanbul, Turkey</span>
-      <span>Istanbul Technical University</span>
-    </div>
-    <div class="profile-links">
-      <a href="mailto:k.yavuzkurt1@gmail.com">k.yavuzkurt1@gmail.com</a>
-      <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/kyavuzkurt1" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://orcid.org/0009-0006-1119-1297" target="_blank" rel="noopener">ORCID</a>
-      <a href="https://scholar.google.com/citations?user=EEQBEpAAAAAJ&hl=en&" target="_blank" rel="noopener">Google Scholar</a>
-    </div>
-  </aside>
-
   <main class="content">
+    <section class="profile">
+      <img class="profile-photo" src="images/profile.png" alt="Kadir Yavuz Kurt">
+      <div class="profile-text">
+        <div class="profile-name">Kadir Yavuz Kurt</div>
+        <div class="profile-bio">Undergraduate Student/Researcher in Istanbul Technical University</div>
+        <div class="profile-meta">
+          <span>Istanbul, Turkey</span>
+          <span>Istanbul Technical University</span>
+        </div>
+        <div class="profile-links">
+          <a href="mailto:k.yavuzkurt1@gmail.com">k.yavuzkurt1@gmail.com</a>
+          <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/kyavuzkurt1" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://orcid.org/0009-0006-1119-1297" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://scholar.google.com/citations?user=EEQBEpAAAAAJ&hl=en&" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
+    </section>
+
     <h1>About Me</h1>
     <p>
       I am Kadir Yavuz Kurt, a Control and Automation Engineering student at Istanbul Technical University.
@@ -50,11 +50,58 @@
       Currently, I am conducting research on legged robotics at the ITU Robotics Laboratory, where I
       contribute to various research projects in the field focusing on Wheeled-Legged Locomotion and Humanoid Robot Motion Generation.
     </p>
+
+    <h2>Publications</h2>
+
+    <h3>Conference Papers</h3>
+
+    <!-- New paper: copy a .pub-entry block. Thumbnail is 16:10 (336×210 file);
+         add class "pub-thumb--full" to show an image uncropped at its own aspect ratio;
+         an empty <figure class="pub-thumb" aria-hidden="true"></figure> shows a placeholder. -->
+
+    <div class="pub-entry">
+      <figure class="pub-thumb"><img src="images/papers/text-to-motion-thumb.png" alt="Generated walking motion shown as body meshes beside joint skeletons" width="336" height="210" loading="lazy"></figure>
+      <div class="pub-text">
+        <div class="pub-title">
+          A Comparative Study of Text-Driven Diffusion Models for Generative Human-Like Motion
+        </div>
+        <div class="pub-authors">Ali Ihsan Ozcetin, Burak Tantay, <strong>Kadir Yavuz Kurt</strong>, and Hakan Temeltas</div>
+        <div class="pub-venue"><em>IEEE Conference on Artificial Intelligence (CAI)</em>, 2026. <em>Published.</em></div>
+        <div class="pub-links"><a href="https://doi.org/10.1109/CAI68641.2026.11536596">doi:10.1109/CAI68641.2026.11536596</a></div>
+        <p class="pub-summary">A controlled benchmark of MDM, MotionDiffuse, and ReMoDiffuse on HumanML3D under identical conditions, adding jerk and foot-sliding metrics and a per-action analysis that reveals differences hidden in aggregate scores.</p>
+      </div>
+    </div>
+
+    <div class="pub-entry">
+      <figure class="pub-thumb pub-thumb--full"><img src="images/papers/end-to-end-full.jpg" alt="Simulated humanoid robot frames for walking, jumping, and throwing motions" width="336" height="235" loading="lazy"></figure>
+      <div class="pub-text">
+        <div class="pub-title">
+          An End-to-End Evaluation of Text-to-Motion Generation, Retargeting, and Tracking in Humanoid Robot Simulation
+        </div>
+        <div class="pub-authors"><strong>Kadir Yavuz Kurt</strong> and Hakan Temeltas</div>
+        <div class="pub-venue"><em lang="tr">27. Otomatik Kontrol Ulusal Konferansı</em>, 2026. <em>Accepted.</em></div>
+        <div class="pub-links"><a href="files/papers/TOK_2026-7.pdf" hreflang="tr">PDF [Turkish]</a></div>
+        <p class="pub-summary">Motions from three text-to-motion diffusion models are retargeted to the Unitree G1 and tracked by reinforcement learning policies in simulation, showing that GMR beats PyRoki on foot slip and stance clearance and that no generation metric reliably predicts retargeting quality.</p>
+      </div>
+    </div>
+
+    <div class="pub-entry">
+      <figure class="pub-thumb"><img src="images/papers/wheels-matter-thumb.jpg" alt="Unitree Go2-W wheeled quadruped deployed outdoors and on stairs" width="336" height="210" loading="lazy"></figure>
+      <div class="pub-text">
+        <div class="pub-title">
+          Wheels Matter: Wheel-Specific Reward Design for Wheeled Quadruped Reinforcement Learning
+        </div>
+        <div class="pub-authors"><strong>Kadir Yavuz Kurt</strong>, Burak Tantay, Ali Ihsan Ozcetin, and Hakan Temeltas</div>
+        <div class="pub-venue"><em>2026 IEEE-RAS 25th International Conference on Humanoid Robots</em>. <em>Under review.</em></div>
+        <p class="pub-summary">Wheel-specific rewards for actuation smoothness, slip, and wheel-speed tracking cut the Unitree Go2-W's cost of transport by 52% in simulation and 32% on the real robot, and carry over to two other wheeled quadrupeds without retuning.</p>
+      </div>
+    </div>
+
   </main>
 </div>
 
 <footer>
-  &copy; 2025 Kadir Yavuz Kurt &mdash;
+  &copy; 2026 Kadir Yavuz Kurt &mdash;
   <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
 </footer>
 

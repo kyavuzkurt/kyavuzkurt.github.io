@@ -33,24 +33,8 @@ BLOG_HTML = Path("blog.html")
 
 NAV = """\
       <a href="../index.html">Home</a>
-      <a href="../portfolio.html">Portfolio</a>
       <a href="../blog.html" class="active">Blog</a>
-      <a href="../publications.html">Publications</a>
       <a href="../cv.html">CV</a>"""
-
-SIDEBAR = """\
-    <img class="profile-photo" src="../images/profile.png" alt="Kadir Yavuz Kurt">
-    <div class="profile-name">Kadir Yavuz Kurt</div>
-    <div class="profile-bio">Undergraduate Student/Researcher in Istanbul Technical University</div>
-    <div class="profile-meta">
-      <span>Istanbul, Turkey</span>
-      <span>Istanbul Technical University</span>
-    </div>
-    <div class="profile-links">
-      <a href="mailto:k.yavuzkurt1@gmail.com">k.yavuzkurt1@gmail.com</a>
-      <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/kyavuzkurt1" target="_blank" rel="noopener">LinkedIn</a>
-    </div>"""
 
 
 def parse_frontmatter(text):
@@ -104,10 +88,6 @@ def render_post(title, date_str, body_html, slug):
 </header>
 
 <div class="page">
-  <aside class="sidebar">
-{SIDEBAR}
-  </aside>
-
   <main class="content">
     <h1>{escaped_title}</h1>
     <div class="post-meta">{date_display}</div>
@@ -117,7 +97,7 @@ def render_post(title, date_str, body_html, slug):
 </div>
 
 <footer>
-  &copy; 2025 Kadir Yavuz Kurt &mdash;
+  &copy; 2026 Kadir Yavuz Kurt &mdash;
   <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
 </footer>
 
@@ -145,24 +125,8 @@ def rebuild_blog_index(posts):
 
     nav_blog = """\
       <a href="index.html">Home</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="blog.html" class="active">Blog</a>
-      <a href="publications.html">Publications</a>
+      <a href="blog.html" class="active" aria-current="page">Blog</a>
       <a href="cv.html">CV</a>"""
-
-    sidebar_root = """\
-    <img class="profile-photo" src="images/profile.png" alt="Kadir Yavuz Kurt">
-    <div class="profile-name">Kadir Yavuz Kurt</div>
-    <div class="profile-bio">Undergraduate Student/Researcher in Istanbul Technical University</div>
-    <div class="profile-meta">
-      <span>Istanbul, Turkey</span>
-      <span>Istanbul Technical University</span>
-    </div>
-    <div class="profile-links">
-      <a href="mailto:k.yavuzkurt1@gmail.com">k.yavuzkurt1@gmail.com</a>
-      <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/kyavuzkurt1" target="_blank" rel="noopener">LinkedIn</a>
-    </div>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -184,10 +148,6 @@ def rebuild_blog_index(posts):
 </header>
 
 <div class="page">
-  <aside class="sidebar">
-{sidebar_root}
-  </aside>
-
   <main class="content">
     <h1>Blog</h1>
 
@@ -198,7 +158,7 @@ def rebuild_blog_index(posts):
 </div>
 
 <footer>
-  &copy; 2025 Kadir Yavuz Kurt &mdash;
+  &copy; 2026 Kadir Yavuz Kurt &mdash;
   <a href="https://github.com/kyavuzkurt" target="_blank" rel="noopener">GitHub</a>
 </footer>
 
