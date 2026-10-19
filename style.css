@@ -623,6 +623,12 @@ nav a.active {
   image-rendering: pixelated;
 }
 
+/* /bebisqr/ exports a fixed 1024px image; show it at a comfortable size. */
+.bebis-output canvas {
+  width: 320px;
+  image-rendering: auto;
+}
+
 .qr-error {
   font-size: var(--fs-small);
   margin-top: var(--s3);
