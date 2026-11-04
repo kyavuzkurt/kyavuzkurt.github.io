@@ -17,8 +17,7 @@ A confession: this website is vibe coded. Not out of laziness. The owner simply 
 ## Publications
 
 - [A Comparative Study of Text-Driven Diffusion Models for Generative Human-Like Motion](https://doi.org/10.1109/CAI68641.2026.11536596): IEEE Conference on Artificial Intelligence (CAI), 2026. Published.
-- [An End-to-End Evaluation of Text-to-Motion Generation, Retargeting, and Tracking in Humanoid Robot Simulation](https://kyavuzkurt.com/files/papers/TOK_2026-7.pdf): 27. Otomatik Kontrol Ulusal Konferansı, 2026. Accepted. Paper is in Turkish with an English abstract.
-- Wheels Matter: Wheel-Specific Reward Design for Wheeled Quadruped Reinforcement Learning: 2026 IEEE-RAS 25th International Conference on Humanoid Robots. Under review.
+- [An End-to-End Evaluation of Text-to-Motion Generation, Retargeting, and Tracking in Humanoid Robot Simulation](https://kyavuzkurt.com/files/papers/TOK_2026-7.pdf): 27. Otomatik Kontrol Ulusal Konferansı (TOK), 2026. Paper is in Turkish with an English abstract.
 
 ## Elsewhere
 
