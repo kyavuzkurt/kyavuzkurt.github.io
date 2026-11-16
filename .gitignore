@@ -17,3 +17,6 @@ package-lock.json
 
 # macOS
 .DS_Store
+
+# Original photos (with GPS); only stripped copies in images/photos/ are published
+photoblog/
