@@ -12,6 +12,7 @@ A confession: this website is vibe coded. Not out of laziness. The owner simply 
 - [CV](https://kyavuzkurt.com/cv.html): Education, publications, research and industry experience, skills
 - [CV (PDF)](https://kyavuzkurt.com/files/CV-Kadir_Yavuz_Kurt.pdf): One-page CV
 - [Blog](https://kyavuzkurt.com/blog.html): A few informal posts
+- [Photos](https://kyavuzkurt.com/photos/): A small photoblog of favourite photos, with camera and place
 - [QR code generator](https://kyavuzkurt.com/qr/): Minimal in-browser QR code generator, a web version of [kyavuzkurt/qr](https://github.com/kyavuzkurt/qr)
 
 ## Publications

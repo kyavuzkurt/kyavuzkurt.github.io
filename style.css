@@ -503,6 +503,114 @@ nav a.active {
   margin-bottom: var(--s5);
 }
 
+/* ── Photos (photos/, built by photos.py) ── */
+
+.content .photo-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s2);
+  margin: var(--s5) 0 0;
+}
+
+.content .photo-grid li {
+  margin: 0;
+}
+
+.photo-grid a {
+  display: block;
+}
+
+.content .photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 3px;
+  background: var(--placeholder);
+  transition: opacity 0.2s;
+}
+
+.photo-grid a:hover img,
+.photo-grid a:focus-visible img {
+  opacity: 0.85;
+}
+
+/* Single photo: full column width, never taller than 85% of the screen.
+   --ar (width / height) is set per photo so its space is reserved before it loads. */
+.photo-image {
+  display: block;
+  width: min(100%, calc(85vh * (var(--ar, 1))));
+  width: min(100%, calc(85svh * (var(--ar, 1))));
+}
+
+.content .photo-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar);
+  margin: 0;
+  border-radius: 4px;
+  background: var(--placeholder);
+}
+
+.content .photo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s3);
+  margin: var(--s3) 0 0;
+  font-size: var(--fs-label);
+  font-weight: 400;
+  line-height: var(--lh);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.photo-place {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.content .photo-camera {
+  margin: var(--s1) 0 0;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.content .photo-note {
+  margin: var(--s3) 0 0;
+}
+
+.photo-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: var(--s3);
+  margin-top: var(--s5);
+  font-size: var(--fs-small);
+}
+
+.photo-pager [rel="next"] {
+  justify-self: end;
+}
+
+.photo-count {
+  color: var(--muted);
+  margin-left: var(--s1);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .content .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* ── 404 ── */
 
 .fallen-robot {

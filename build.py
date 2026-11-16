@@ -34,6 +34,7 @@ BLOG_HTML = Path("blog.html")
 NAV = """\
       <a href="../index.html">Home</a>
       <a href="../blog.html" class="active">Blog</a>
+      <a href="../photos/">Photos</a>
       <a href="../cv.html">CV</a>"""
 
 
@@ -127,6 +128,7 @@ def rebuild_blog_index(posts):
     nav_blog = """\
       <a href="index.html">Home</a>
       <a href="blog.html" class="active" aria-current="page">Blog</a>
+      <a href="photos/">Photos</a>
       <a href="cv.html">CV</a>"""
 
     return f"""<!DOCTYPE html>
