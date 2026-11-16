@@ -202,6 +202,9 @@ def main():
     else:
         print("No .md files found in _posts/")
 
+    import assets  # cache-busting versions on style.css / greeting.js links
+    assets.stamp()
+
 
 if __name__ == "__main__":
     main()

@@ -297,6 +297,9 @@ def main():
                 print(f"  added {src.name}: fill in place, alt and note in {DATA}", file=sys.stderr)
     photos = build(photos)
     DATA.write_text(json.dumps(photos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    import assets  # cache-busting versions on style.css / greeting.js links
+    assets.stamp()
     missing = [p["id"] for p in photos if not p["place"] or not p["alt"]]
     print(f"  built {PAGE_DIR}/index.html and {len(photos)} photo pages", file=sys.stderr)
     if missing:
