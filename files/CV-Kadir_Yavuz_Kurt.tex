@@ -23,6 +23,7 @@
 
 \documentclass[9pt]{developercv} % Default font size, values from 8-12pt are recommended
 \usepackage{multicol}
+\geometry{top=1.3cm, bottom=1.2cm} % slightly tighter than the class default (1.6cm) to keep one page
 \setlength{\columnsep}{0mm}
 %----------------------------------------------------------------------------------------
 
@@ -72,7 +73,7 @@
 	\vspace{-6pt}
  
     %Dummy text
-    {Undergraduate researcher in Control and Automation Engineering focused on legged locomotion and reinforcement learning for robotic control. Interested in sim-to-real transfer, motion generation for humanoid and quadruped robots, and the application of deep RL to real-world robotic systems.}
+    {Undergraduate researcher in Control and Automation Engineering working on humanoid whole-body control, motion tracking, and contact-rich interaction with RL; also legged and wheeled-legged locomotion and sim-to-real transfer.}
 
 \end{minipage}
 
@@ -85,9 +86,9 @@
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.75\textwidth}
-       ROS/ROS2, Gazebo, RQT, MoveIt, Navigation Stack, NVIDIA Isaac Sim, Isaac Lab, Isaac Gym
+       ROS/ROS2, Gazebo, MoveIt, Navigation Stack, Isaac Sim/Lab/Gym, MuJoCo, mjlab, Newton
     \end{minipage}
-    \vspace{3mm}
+    \vspace{2mm}
 
     \begin{minipage}[t]{0.22\textwidth}
         \textbf{Programming:}
@@ -96,25 +97,34 @@
     \begin{minipage}[t]{0.75\textwidth}
       Python, C++, C
     \end{minipage}
-    \vspace{3mm}
+    \vspace{2mm}
 
     \begin{minipage}[t]{0.22\textwidth}
         \textbf{Libraries \& Frameworks:}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.75\textwidth}
-      PyTorch, TensorFlow, OpenCV, OpenGL
+      PyTorch, OpenCV
     \end{minipage}
-    \vspace{3mm}
+    \vspace{2mm}
 
     \begin{minipage}[t]{0.22\textwidth}
-        \textbf{Tools \& Platforms:}
+        \textbf{Platforms:}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.75\textwidth}
+      Unitree, Universal Robots, AgiBot, NVIDIA Jetson, OptiTrack
+    \end{minipage}
+    \vspace{2mm}
+
+    \begin{minipage}[t]{0.22\textwidth}
+        \textbf{Tools:}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.75\textwidth}
       Git, Linux, Docker, MATLAB
     \end{minipage}
-    \vspace{3mm}
+    \vspace{2mm}
 
     \begin{minipage}[t]{0.22\textwidth}
         \textbf{Languages:}
@@ -123,23 +133,28 @@
     \begin{minipage}[t]{0.75\textwidth}
       English (advanced), Turkish (native), Japanese (conversational), Korean (beginner)
     \end{minipage}
-    \vspace{3mm}
+    \vspace{2mm}
     
 \end{minipage}
 
 %----------------------------------------------------------------------------------------
 %	Publications
 %----------------------------------------------------------------------------------------
-\vspace{-10pt}
+\vspace{-8pt}
 \cvsect{Publications}
 \begin{entrylist}
     \entry
         {[1]}
+        {Power-Based and Wheel-Consistency Rewards for Energy-Efficient Wheeled-Quadruped Locomotion}
+        {}
+        {\textbf{K. Y. Kurt}, B. Tantay, A. I. Ozcetin, and H. Temeltas. \textit{European Robotics Forum (ERF)}, 2027. Under review.}
+    \entry
+        {[2]}
         {An End-to-End Evaluation of Text-to-Motion Generation, Retargeting, and Tracking in Humanoid Robot Simulation}
         {}
         {\textbf{K. Y. Kurt} and H. Temeltas. \textit{27. Otomatik Kontrol Ulusal Konferansı (TOK)}, Ankara, 2026. DOI:\textit{(10.5281/zenodo.24052125)}}
     \entry
-        {[2]}
+        {[3]}
         {A Comparative Study of Text-Driven Diffusion Models for Generative Human-Like Motion}
         {}
         {A. I. Ozcetin, B. Tantay, \textbf{K. Y. Kurt}, and H. Temeltas. \textit{IEEE Conf. on Artificial Intelligence (CAI)}, 2026. DOI:\textit{(10.1109/CAI68641.2026.11536596)}}
@@ -148,14 +163,14 @@
 %----------------------------------------------------------------------------------------
 %	ACHIEVEMENTS
 %----------------------------------------------------------------------------------------
-\vspace{-10pt}
+\vspace{-15pt}
 \cvsect{Achievements}
 \begin{entrylist}
     \entry
         {12/2026}
         {1st Place Overall - Humanoids 2026 Loco-Manipulation Challenge}
         {Santa Clara, CA}
-        {IEEE-RAS Humanoids 2026. Also 1st in 2 of 3 categories (locomotion and manipulation).}
+        {Team Advisor, ITU AnthRo. Also 1st in 2 of 3 categories (locomotion and manipulation).}
 \end{entrylist}
 
 %----------------------------------------------------------------------------------------
@@ -168,14 +183,14 @@
 		{2024 - \\ 2027 (Expected)}
 		{Istanbul Technical University - B.S. in Control and Automation Engineering}
         {}
-		{\textit{Extracurricular:} IEEE ITU Student Branch --- VP of Technical Affairs (06/2025--06/2026), Technical Lead RAS (10/2024--06/2025)}
+		{\textit{Extracurricular:} IEEE ITU Student Branch, VP of Technical Affairs (2025--26), RAS Technical Lead (2024--25)}
 
 
     \entry
 		{2019 - \\ 2024}
-		{Istanbul Technical University - B.S. in Mechanical Engineering}
+		{Istanbul Technical University - Mechanical Engineering}
         {}
-		{Switched Majors to Control and Automation Engineering in 2024}
+		{Coursework; transferred to Control and Automation Engineering}
 
 
 \end{entrylist}
@@ -189,7 +204,7 @@
     \entry
         {12/2025 - \\ Present}
         {LA2 Dynamics Mühendislik A.Ş.}
-        {Robotics Software Developer}
+        {Robotics Software Developer (Part-time)}
         {\vspace{-10pt}
         \begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=-1pt]
             \item {Developing RL-based locomotion controllers for Sarbot L1, a military-grade quadruped, with a focus on sim2real transfer.}
@@ -198,7 +213,7 @@
     \entry
         {05/2025 - \\ 12/2025}
         {LTC İnovasyon A.Ş.}
-        {Robotics Software Developer}
+        {Robotics Software Developer (Part-time)}
         {\vspace{-10pt}
         \begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=-1pt]
             \item {Developed RL based locomotion policies for Unitree Go2 and G1 robots in NVIDIA Isaac Lab; implemented custom inverse kinematics controllers in ROS2 for manipulation tasks}
@@ -210,9 +225,11 @@
         {Undergraduate Researcher}
         {\textit{Supervisor: Prof. Hakan Temeltaş}
         \begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=-1pt]
-            \item {Design wheel-specific reward terms for RL locomotion of wheeled quadrupeds, trained in Isaac Sim and deployed zero-shot on the Unitree Go2-W}
-            \item {Evaluate text-to-motion diffusion models for humanoids end to end: motion generation, retargeting to the Unitree G1, and RL-based motion tracking in simulation}
-            \item {\textit{B.Sc. graduation project:} Train TAG-grouped RL motion-tracking experts for the Unitree G1 and distill them into one whole-body policy (DAgger vs.\ Mixture-of-Experts); building an onboard ROS2 stack on the G1's Jetson that drives the policy from motion data, camera tracking, text, or speech}
+            \item {Contributed to TÜBİTAK 1001 projects 125E330 and 126E386}
+            \item {Wheel power and consistency rewards for RL on the Go2-W, tested on hardware; slip-aware state estimation}
+            \item {Evaluated text-to-motion diffusion models and retargeting to the G1 end to end in simulation}
+            \item {B.Sc. graduation project: a single generalist motion-tracking policy for the G1, distilled from RL experts trained on TAG-grouped motion sets (DAgger vs.\ Mixture-of-Experts)}
+            \item {ROS2 stack on the G1's Jetson that runs the policy from motion data, camera tracking, text, or speech}
         \end{itemize}
         }
     \entry

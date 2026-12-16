@@ -17,6 +17,7 @@ A confession: this website is vibe coded. Not out of laziness. The owner simply 
 
 ## Publications
 
+- Power-Based and Wheel-Consistency Rewards for Energy-Efficient Wheeled-Quadruped Locomotion: European Robotics Forum (ERF), 2027. Under review.
 - [An End-to-End Evaluation of Text-to-Motion Generation, Retargeting, and Tracking in Humanoid Robot Simulation](https://kyavuzkurt.com/files/papers/TOK_2026-7.pdf): 27. Otomatik Kontrol Ulusal Konferansı (TOK), Ankara, 2026. Published, DOI https://doi.org/10.5281/zenodo.24052125. Paper is in Turkish with an English abstract; an English version is at https://kyavuzkurt.com/files/papers/TOK_2026_EN.pdf.
 - [A Comparative Study of Text-Driven Diffusion Models for Generative Human-Like Motion](https://doi.org/10.1109/CAI68641.2026.11536596): IEEE Conference on Artificial Intelligence (CAI), 2026. Published.
 

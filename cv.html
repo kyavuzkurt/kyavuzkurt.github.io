@@ -26,9 +26,9 @@
     <h1>CV</h1>
 
     <p class="cv-summary">
-      Undergraduate researcher in Control and Automation Engineering focused on legged locomotion and
-      reinforcement learning for robotic control. Interested in sim-to-real transfer, motion generation for
-      humanoid and quadruped robots, and the application of deep RL to real-world robotic systems.
+      Undergraduate researcher in Control and Automation Engineering working on humanoid whole-body control,
+      motion tracking, and contact-rich interaction with reinforcement learning. Also works on RL for legged and
+      wheeled-legged locomotion and on sim-to-real transfer to real robots.
     </p>
 
     <a class="cv-download" href="files/CV-Kadir_Yavuz_Kurt.pdf">Download CV (PDF)</a>
@@ -45,16 +45,21 @@
 
     <div class="cv-entry">
       <div class="cv-entry-header">
-        <span class="cv-entry-title">B.S. in Mechanical Engineering</span>
+        <span class="cv-entry-title">Mechanical Engineering (coursework)</span>
         <span class="cv-entry-date">2019 &ndash; 2024</span>
       </div>
       <div class="cv-entry-org">Istanbul Technical University</div>
-      <div class="cv-entry-sub">Switched majors to Control and Automation Engineering in 2024.</div>
+      <div class="cv-entry-sub">Coursework only; transferred to Control and Automation Engineering in 2024.</div>
     </div>
 
     <h2>Publications</h2>
 
     <ol class="cv-pubs">
+      <li>
+        <strong>K. Y. Kurt</strong>, B. Tantay, A. I. Ozcetin, and H. Temeltas,
+        &ldquo;Power-Based and Wheel-Consistency Rewards for Energy-Efficient Wheeled-Quadruped Locomotion,&rdquo;
+        <em>European Robotics Forum (ERF)</em>, 2027. Under review.
+      </li>
       <li>
         <strong>K. Y. Kurt</strong> and H. Temeltas,
         &ldquo;An End-to-End Evaluation of Text-to-Motion Generation, Retargeting, and Tracking in Humanoid Robot Simulation,&rdquo;
@@ -78,6 +83,7 @@
         <span class="cv-entry-date">12/2026</span>
       </div>
       <div class="cv-entry-org">IEEE-RAS International Conference on Humanoid Robots (Humanoids 2026), Santa Clara, CA</div>
+      <div class="cv-entry-org">Team Advisor, ITU AnthRo</div>
       <ul>
         <li>Placed first overall and won two of the three categories: locomotion and manipulation.</li>
         <li>A real-robot challenge on a standardized test course designed by NIST (the U.S. National Institute of Standards and Technology), with reproducible terrain, obstacles and manipulation tasks, scored on locomotion, manipulation and combined loco-manipulation. <a href="https://github.com/peterso/ieee-humanoids-2026-loco-manipulation-challenge/">Competition details</a></li>
@@ -94,10 +100,16 @@
       <div class="cv-entry-org">Undergraduate Researcher</div>
       <div class="cv-entry-sub">Supervisor: Prof. Hakan Temeltaş</div>
       <ul>
-        <li>Design wheel-specific reward terms for reinforcement learning locomotion of wheeled quadrupeds, trained in Isaac Sim and deployed zero-shot on the Unitree Go2-W.</li>
-        <li>Evaluate text-to-motion diffusion models for humanoid robots end to end: motion generation, retargeting to the Unitree G1, and RL-based motion tracking in simulation.</li>
-        <li><em>Policy-Aware Task Grouping and Expert Distillation in RL for Humanoid Whole-Body Control</em> (B.Sc. graduation project): building one generalist motion-tracking policy for the Unitree G1 that covers locomotion, manipulation and contact-rich skills. Motion sets are clustered into expert groups with TAG-based task grouping, RL experts are trained per group, and DAgger distillation is compared with Mixture-of-Experts for merging them into a single policy.</li>
-        <li>Building a modular ROS2 stack, running onboard the Unitree G1&rsquo;s Jetson, that lets the generalist policy perform motions from several input sources: recorded motion data, camera-based motion tracking, text-to-motion generation, and speech, transcribed with speech-to-text and passed to text-to-motion.</li>
+        <li>Contributor to two T&Uuml;B&#x130;TAK 1001 research projects: 125E330, <em>Robust Multiagent Reinforcement Learning for Enhanced Mobility of a Wheeled-Legged Quadruped</em>, and 126E386, <em>Motion Clustered Flow Matching for Task-Aware Whole-Body Control in Humanoid Robots</em>.</li>
+        <li>Wheeled-legged locomotion: design wheel power and wheel-consistency rewards for reinforcement learning on wheeled quadrupeds, trained in Isaac Sim and tested on Unitree Go2-W hardware; working on slip-aware state estimation.</li>
+        <li>Humanoid motion generation: evaluated text-to-motion diffusion models and retargeting to the Unitree G1 end to end in simulation (TOK 2026 paper).</li>
+        <li><em>Policy-Aware Task Grouping and Expert Distillation in Reinforcement Learning for Humanoid Whole-Body Control</em> (B.Sc. graduation project): one generalist motion-tracking policy for the G1 covering locomotion, manipulation and contact-rich skills.
+          <ul>
+            <li>Task grouping: motion sets are clustered into expert groups with TAG-based task grouping.</li>
+            <li>Reinforcement learning: implemented the training pipeline for per-group motion-tracking experts, and compare DAgger distillation with Mixture-of-Experts for consolidating them into one policy.</li>
+            <li>Deployment: a modular ROS2 stack onboard the G1&rsquo;s Jetson drives the policy from recorded motion data, camera-based motion tracking, text-to-motion, or speech through speech-to-text.</li>
+          </ul>
+        </li>
       </ul>
     </div>
 
@@ -119,7 +131,7 @@
         <span class="cv-entry-title">LA2 Dynamics M&uuml;hendislik A.&#x15e;.</span>
         <span class="cv-entry-date">12/2025 &ndash; Present</span>
       </div>
-      <div class="cv-entry-org">Robotics Software Developer</div>
+      <div class="cv-entry-org">Robotics Software Developer (part-time)</div>
       <ul>
         <li>Develop RL-based locomotion controllers for Sarbot L1, a military-grade quadruped, with a focus on sim-to-real transfer.</li>
       </ul>
@@ -130,7 +142,7 @@
         <span class="cv-entry-title">LTC &#x130;novasyon A.&#x15e;.</span>
         <span class="cv-entry-date">05/2025 &ndash; 12/2025</span>
       </div>
-      <div class="cv-entry-org">Robotics Software Developer</div>
+      <div class="cv-entry-org">Robotics Software Developer (part-time)</div>
       <ul>
         <li>Trained RL locomotion policies for the Unitree Go2 and G1 in NVIDIA Isaac Lab; implemented inverse-kinematics controllers in ROS2 for manipulation tasks.</li>
       </ul>
@@ -162,12 +174,14 @@
 
     <dl class="cv-skills">
       <dt>Robotics &amp; Simulation</dt>
-      <dd>ROS/ROS2, Gazebo, RQT, MoveIt, Navigation Stack, NVIDIA Isaac Sim, Isaac Lab, Isaac Gym</dd>
+      <dd>ROS/ROS2, Gazebo, MoveIt, Navigation Stack, NVIDIA Isaac Sim, Isaac Lab, Isaac Gym, MuJoCo, mjlab, Newton</dd>
       <dt>Programming</dt>
       <dd>Python, C++, C</dd>
       <dt>Libraries &amp; Frameworks</dt>
-      <dd>PyTorch, TensorFlow, OpenCV, OpenGL</dd>
-      <dt>Tools &amp; Platforms</dt>
+      <dd>PyTorch, OpenCV</dd>
+      <dt>Platforms</dt>
+      <dd>Unitree, Universal Robots, AgiBot, NVIDIA Jetson, OptiTrack</dd>
+      <dt>Tools</dt>
       <dd>Git, Linux, Docker, MATLAB</dd>
       <dt>Languages</dt>
       <dd>Turkish (native), English (advanced), Japanese (conversational), Korean (beginner)</dd>
